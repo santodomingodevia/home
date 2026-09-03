@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Santo — Página no encontrada</title>
+<meta name="description" content="Esta página no existe. Volvé al inicio o entrá por alguna de las secciones del sitio." />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#0b0a09" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; background: #0b0a09; }
+  a { color: #e8e2d6; text-decoration: none; }
+  a:hover { color: #d94f2b; }
+  ::selection { background: #d94f2b; color: #0b0a09; }
+  img { max-width: 100%; }
+  @media (max-width: 880px) {
+    div, section, footer, a { grid-template-columns: 1fr !important; }
+    header { padding-left: 20px !important; padding-right: 20px !important; flex-wrap: wrap !important; gap: 12px !important; }
+    header nav { flex-wrap: wrap !important; gap: 12px !important; row-gap: 6px !important; font-size: 11px !important; }
+    header { position: static !important; }
+    section, footer { padding-left: 20px !important; padding-right: 20px !important; }
+    p, h1, h2, h3 { max-width: none !important; }
+  }
+</style>
+</helmet>
+<div style="background:#0b0a09;color:#e8e2d6;font-family:Archivo,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden">
+
+  <header style="display:flex;justify-content:space-between;align-items:center;padding:20px 40px;borderBottom:1px solid rgba(232,226,214,0.1)">
+    <a href="/" style="font-family:'Instrument Serif',serif;font-size:26px;color:#e8e2d6">Santo</a>
+    <nav style="display:flex;gap:22px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">
+      <a href="/sobre-mi" style="color:#e8e2d6">Sobre mí</a>
+      <a href="/workshops" style="color:#e8e2d6">Workshops</a>
+      <a href="/historia" style="color:#e8e2d6">Historia</a>
+      <a href="/herramientas" style="color:#e8e2d6">Herramientas</a>
+      <a href="/prensa" style="color:#e8e2d6">Prensa</a>
+      <a href="/contacto" style="color:#e8e2d6">Contacto</a>
+    </nav>
+  </header>
+
+  <section style="flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center;padding:80px 40px">
+    <div>
+      <p style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#d94f2b;margin:0 0 26px">Error 404</p>
+      <h1 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(48px,8vw,124px);line-height:0.92;letter-spacing:-0.03em;margin:0 0 24px;text-wrap:balance">Esta página <em style="font-style:italic;color:#d94f2b">no existe</em></h1>
+      <p style="font-size:19px;line-height:1.6;color:rgba(232,226,214,0.75);max-width:560px;margin:0 0 40px;text-wrap:pretty">Puede que el link esté roto o que la página haya cambiado de nombre. Probá desde el inicio, o entrá directo a lo que estabas buscando.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="/" style="background:#d94f2b;color:#0b0a09;padding:16px 32px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase" style-hover="background:#e8e2d6;color:#0b0a09">Ir al inicio</a>
+        <a href="/contacto" style="border:1px solid rgba(232,226,214,0.28);padding:16px 32px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase" style-hover="background:#e8e2d6;color:#0b0a09">Escribirme</a>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;borderTop:1px solid rgba(232,226,214,0.14)">
+      <a href="/sobre-mi" style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;borderBottom:1px solid rgba(232,226,214,0.14)" style-hover="color:#d94f2b">
+        <span style="font-family:'Instrument Serif',serif;font-size:28px">Sobre mí</span>
+        <span style="font-family:'DM Mono',monospace;font-size:12px;color:#d94f2b">→</span>
+      </a>
+      <a href="/workshops" style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;borderBottom:1px solid rgba(232,226,214,0.14)" style-hover="color:#d94f2b">
+        <span style="font-family:'Instrument Serif',serif;font-size:28px">Workshops y clases</span>
+        <span style="font-family:'DM Mono',monospace;font-size:12px;color:#d94f2b">→</span>
+      </a>
+      <a href="/historia" style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;borderBottom:1px solid rgba(232,226,214,0.14)" style-hover="color:#d94f2b">
+        <span style="font-family:'Instrument Serif',serif;font-size:28px">Historia en fotos</span>
+        <span style="font-family:'DM Mono',monospace;font-size:12px;color:#d94f2b">→</span>
+      </a>
+      <a href="/herramientas" style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;borderBottom:1px solid rgba(232,226,214,0.14)" style-hover="color:#d94f2b">
+        <span style="font-family:'Instrument Serif',serif;font-size:28px">Herramientas</span>
+        <span style="font-family:'DM Mono',monospace;font-size:12px;color:#d94f2b">→</span>
+      </a>
+      <a href="/prensa" style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;borderBottom:1px solid rgba(232,226,214,0.14)" style-hover="color:#d94f2b">
+        <span style="font-family:'Instrument Serif',serif;font-size:28px">Prensa y press kit</span>
+        <span style="font-family:'DM Mono',monospace;font-size:12px;color:#d94f2b">→</span>
+      </a>
+    </div>
+  </section>
+
+  <footer style="display:flex;justify-content:space-between;align-items:center;padding:24px 40px;borderTop:1px solid rgba(232,226,214,0.1);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(232,226,214,0.4)">
+    <span>elsanto.com.ar</span>
+    <span>Buenos Aires, Argentina</span>
+  </footer>
+</div>
+</x-dc>
+</body>
+</html>

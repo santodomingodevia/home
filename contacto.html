@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Santo — Contacto</title>
+<meta name="description" content="Clases privadas, charlas, colaboraciones o consultas de prensa. Online y presencial en Buenos Aires." />
+<meta name="author" content="Santiago Domingo Devia" />
+<link rel="canonical" href="https://elsanto.com.ar/contacto" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Santo — Santiago Domingo Devia" />
+<meta property="og:locale" content="es_AR" />
+<meta property="og:title" content="Santo — Contacto" />
+<meta property="og:description" content="Clases privadas, charlas, colaboraciones o consultas de prensa. Online y presencial en Buenos Aires." />
+<meta property="og:url" content="https://elsanto.com.ar/contacto" />
+<meta property="og:image" content="https://elsanto.com.ar/fotos-personales/foto-santo-2026.jpeg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Santo — Contacto" />
+<meta name="twitter:description" content="Clases privadas, charlas, colaboraciones o consultas de prensa. Online y presencial en Buenos Aires." />
+<meta name="twitter:image" content="https://elsanto.com.ar/fotos-personales/foto-santo-2026.jpeg" />
+<meta name="theme-color" content="#0b0a09" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; background: #0b0a09; }
+  a { color: #e8e2d6; text-decoration: none; }
+  a:hover { color: #d94f2b; }
+  ::selection { background: #d94f2b; color: #0b0a09; }
+  img { max-width: 100%; }
+  @media (max-width: 880px) {
+    div, section, form, footer, a { grid-template-columns: 1fr !important; }
+    a, div, figure { grid-column: auto !important; order: 0 !important; }
+    header { padding-left: 20px !important; padding-right: 20px !important; flex-wrap: wrap !important; gap: 12px !important; row-gap: 10px !important; }
+    header nav { flex-wrap: wrap !important; gap: 12px !important; row-gap: 6px !important; font-size: 11px !important; }
+    header { position: static !important; }
+    section, footer { padding-left: 20px !important; padding-right: 20px !important; }
+    form { justify-self: start !important; width: 100% !important; max-width: none !important; }
+    button, input, textarea, select { min-height: 44px !important; }
+    p, h1, h2, h3 { max-width: none !important; }
+  }
+  @media (max-width: 560px) {
+    section { padding-top: 40px !important; padding-bottom: 40px !important; }
+  }
+</style>
+</helmet>
+<div style="background:#0b0a09;color:#e8e2d6;font-family:Archivo,sans-serif;min-height:100vh;overflow-x:hidden">
+
+  <header style="position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:rgba(11,10,9,0.82);backdrop-filter:blur(14px);borderBottom:1px solid rgba(232,226,214,0.1)">
+    <a href="/" style="font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;color:#e8e2d6">Santo</a>
+    <nav style="display:flex;gap:22px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">
+      <a href="/sobre-mi" style="color:#e8e2d6">Sobre mí</a>
+      <a href="/workshops" style="color:#e8e2d6">Masterclasses</a>
+      <a href="/historia" style="color:#e8e2d6">Historia</a>
+      <a href="/herramientas" style="color:#e8e2d6">Herramientas</a>
+      <a href="/prensa" style="color:#e8e2d6">Prensa</a>
+      <a href="/contacto" style="color:#d94f2b">Contacto</a>
+    </nav>
+    <div style="display:flex;gap:10px;font-family:'DM Mono',monospace;font-size:12px">
+      <span>ES</span><span style="color:rgba(232,226,214,0.35)">/</span><a href="Sobre-mi.dc.html#en" style="color:rgba(232,226,214,0.45)">EN</a>
+    </div>
+  </header>
+
+  <section style="padding:80px 40px 56px;borderBottom:1px solid rgba(232,226,214,0.1)">
+    <p style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(232,226,214,0.45);margin:0 0 26px">Contacto</p>
+    <h1 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(46px,7vw,104px);line-height:0.96;letter-spacing:-0.025em;margin:0 0 26px;max-width:1100px;text-wrap:balance">Clases, charlas, prensa o colaboraciones</h1>
+    <p style="font-size:20px;line-height:1.55;color:rgba(232,226,214,0.75);max-width:720px;margin:0;text-wrap:pretty">Contame qué necesitás y te respondo. Trabajo online y presencial en Buenos Aires.</p>
+  </section>
+  <section style="padding:70px 40px 96px;display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:start">
+    <form style="display:flex;flex-direction:column;gap:24px" onSubmit="{{ onSubmit }}">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.5)">¿De qué se trata?</span>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" onClick="{{ pickClases }}" style="background:{{ bgClases }};color:{{ fgClases }};border:1px solid rgba(232,226,214,0.28);padding:11px 20px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer">Clases privadas</button><button type="button" onClick="{{ pickCharla }}" style="background:{{ bgCharla }};color:{{ fgCharla }};border:1px solid rgba(232,226,214,0.28);padding:11px 20px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer">Charla o masterclass</button><button type="button" onClick="{{ pickPrensa }}" style="background:{{ bgPrensa }};color:{{ fgPrensa }};border:1px solid rgba(232,226,214,0.28);padding:11px 20px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer">Prensa</button><button type="button" onClick="{{ pickColab }}" style="background:{{ bgColab }};color:{{ fgColab }};border:1px solid rgba(232,226,214,0.28);padding:11px 20px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer">Colaboración</button></div>
+      </div>
+
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <label for="ct-mensaje" style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.5)">Tu mensaje</label>
+          <textarea id="ct-mensaje" name="mensaje" required="{{ true }}" rows="3" placeholder="Contame en qué estás trabajando…" style="background:transparent;border:1px solid rgba(232,226,214,0.28);color:#e8e2d6;font-family:Archivo,sans-serif;font-size:17px;padding:12px;outline:none;resize:vertical" style-focus="border:1px solid #d94f2b"></textarea>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.5)">Tu nivel con Ableton</span>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" onClick="{{ pickBeginner }}" style="background:{{ bgBeginner }};color:{{ fgBeginner }};border:1px solid rgba(232,226,214,0.28);padding:11px 20px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer">Principiante</button><button type="button" onClick="{{ pickMid }}" style="background:{{ bgMid }};color:{{ fgMid }};border:1px solid rgba(232,226,214,0.28);padding:11px 20px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer">Intermedio</button><button type="button" onClick="{{ pickAdv }}" style="background:{{ bgAdv }};color:{{ fgAdv }};border:1px solid rgba(232,226,214,0.28);padding:11px 20px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer">Avanzado</button></div>
+        </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.5)">Modalidad</span>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" onClick="{{ pickOnline }}" style="background:{{ bgOnline }};color:{{ fgOnline }};border:1px solid rgba(232,226,214,0.28);padding:11px 20px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer">Online</button><button type="button" onClick="{{ pickPresencial }}" style="background:{{ bgPresencial }};color:{{ fgPresencial }};border:1px solid rgba(232,226,214,0.28);padding:11px 20px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer">Presencial en Buenos Aires</button></div>
+      </div>
+
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <label for="ct-email" style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.5)">Tu email</label>
+          <input id="ct-email" name="email" type="email" required="{{ true }}" placeholder="santo@ejemplo.com" style="background:transparent;border:none;borderBottom:1px solid rgba(232,226,214,0.28);color:#e8e2d6;font-family:Archivo,sans-serif;font-size:18px;padding:12px 0;outline:none" style-focus="borderBottom:1px solid #d94f2b" />
+        </div>
+      <button type="submit" style="align-self:flex-start;margin-top:8px;background:#d94f2b;color:#0b0a09;border:none;padding:16px 34px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer" style-hover="background:#e8e2d6">{{ submitLabel }}</button>
+    </form>
+    <div>
+      <div style="height:340px;overflow:hidden;margin-bottom:34px"><img src="fotos-personales/foto-santo-2026.jpeg" alt="Retrato de Santo, 2026" style="width:100%;height:100%;object-fit:cover" /></div>
+      <p style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(232,226,214,0.45);margin:0 0 16px">Escribime directo</p>
+      <a href="mailto:santodomingodevia@gmail.com" style="font-size:22px;color:#d94f2b;borderBottom:1px solid rgba(217,79,43,0.35);paddingBottom:4px">santodomingodevia@gmail.com</a>
+      <div style="display:flex;flex-direction:column;gap:13px;margin-top:38px">
+        <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.45);margin:0 0 4px">Redes</p>
+        <a href="https://www.instagram.com/santodomingodevia/" style="font-size:17px;color:rgba(232,226,214,0.82)">Instagram</a>
+        <a href="https://www.facebook.com/santodomingodevia/" style="font-size:17px;color:rgba(232,226,214,0.82)">Facebook</a>
+        <a href="https://www.facebook.com/groups/argenlive" style="font-size:17px;color:rgba(232,226,214,0.82)">Grupo de Facebook Argenlive</a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding:96px 40px 40px;borderTop:1px solid rgba(232,226,214,0.1)">
+    <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(40px,6.5vw,104px);line-height:0.94;letter-spacing:-0.025em;margin:0 0 44px;text-wrap:balance">¿Trabajamos <em style="font-style:italic;color:#d94f2b">juntos?</em></h2>
+    <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;align-items:start;margin-bottom:70px">
+      <a href="mailto:santodomingodevia@gmail.com" style="font-size:clamp(19px,2.1vw,28px);color:#d94f2b;borderBottom:1px solid rgba(217,79,43,0.35);paddingBottom:5px;justify-self:start">santodomingodevia@gmail.com</a>
+      <div style="display:flex;flex-direction:column;gap:13px">
+        <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.45);margin:0 0 4px">Redes</p>
+        <a href="https://www.instagram.com/santodomingodevia/" style="font-size:16px;color:rgba(232,226,214,0.8)">Instagram</a>
+        <a href="https://www.facebook.com/santodomingodevia/" style="font-size:16px;color:rgba(232,226,214,0.8)">Facebook</a>
+        <a href="https://www.facebook.com/groups/argenlive" style="font-size:16px;color:rgba(232,226,214,0.8)">Grupo Argenlive</a>
+        <a href="https://soundcloud.com/the-catcher-techno" style="font-size:16px;color:rgba(232,226,214,0.8)">SoundCloud</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:13px">
+        <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.45);margin:0 0 4px">Secciones</p>
+        <a href="/sobre-mi" style="font-size:16px;color:rgba(232,226,214,0.8)">Sobre mí</a>
+        <a href="/workshops" style="font-size:16px;color:rgba(232,226,214,0.8)">Masterclasses</a>
+        <a href="/historia" style="font-size:16px;color:rgba(232,226,214,0.8)">Historia</a>
+        <a href="/herramientas" style="font-size:16px;color:rgba(232,226,214,0.8)">Herramientas</a>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;paddingTop:24px;borderTop:1px solid rgba(232,226,214,0.1);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(232,226,214,0.4)">
+      <span>elsanto.com.ar</span><span>Buenos Aires, Argentina</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { level: null, modalidad: null, motivo: null, lang: "es", sent: false };
+  componentDidMount() { if (typeof location !== "undefined" && location.hash === "#en") this.setState({ lang: "en" }); }
+  set(k, v) { this.setState({ [k]: v }); }
+  async send(e, subject, extra) {
+    e.preventDefault();
+    const form = e.target;
+    const data = new FormData(form);
+    data.append("access_key", "5c13adf0-b7ae-4bb7-b917-9cc9a59e7425");
+    data.append("subject", subject);
+    data.append("from_name", "elsanto.com.ar");
+    Object.keys(extra || {}).forEach(k => data.append(k, extra[k] || "—"));
+    this.setState({ sending: true, error: false });
+    try {
+      const r = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data });
+      const j = await r.json();
+      if (!j.success) throw new Error(j.message || "error");
+      this.setState({ sent: true, sending: false });
+      form.reset();
+    } catch (err) {
+      this.setState({ sending: false, error: true });
+    }
+  }
+  renderVals() {
+    const on = "#d94f2b", off = "transparent", onFg = "#0b0a09", offFg = "rgba(232,226,214,0.78)";
+    const chip = (a, k, v) => ({ ["bg" + k]: this.state[a] === v ? on : off, ["fg" + k]: this.state[a] === v ? onFg : offFg });
+    return Object.assign({
+      pickBeginner: () => this.set("level", "principiante"),
+      pickMid: () => this.set("level", "intermedio"),
+      pickAdv: () => this.set("level", "avanzado"),
+      pickOnline: () => this.set("modalidad", "online"),
+      pickPresencial: () => this.set("modalidad", "presencial"),
+      pickClases: () => this.set("motivo", "clases"),
+      pickCharla: () => this.set("motivo", "charla"),
+      pickPrensa: () => this.set("motivo", "prensa"),
+      pickColab: () => this.set("motivo", "colaboracion"),
+      setEs: () => this.set("lang", "es"),
+      setEn: () => this.set("lang", "en"),
+      showEs: this.state.lang === "es",
+      showEn: this.state.lang === "en",
+      bgEs: this.state.lang === "es" ? on : off,
+      fgEs: this.state.lang === "es" ? onFg : offFg,
+      bgEn: this.state.lang === "en" ? on : off,
+      fgEn: this.state.lang === "en" ? onFg : offFg,
+      submitLabel: this.state.sending ? "Enviando…" : this.state.error ? "Error, probá de nuevo" : this.state.sent ? "Listo, te escribo" : "Enviar",
+      libroLabel: this.state.sent ? "Listo, te aviso" : "Sumarme a la lista",
+      onSubmit: (e) => this.send(e, "Contacto — elsanto.com.ar", { motivo: this.state.motivo, nivel: this.state.level, modalidad: this.state.modalidad })
+    },
+      chip("level", "Beginner", "principiante"), chip("level", "Mid", "intermedio"), chip("level", "Adv", "avanzado"),
+      chip("modalidad", "Online", "online"), chip("modalidad", "Presencial", "presencial"),
+      chip("motivo", "Clases", "clases"), chip("motivo", "Charla", "charla"), chip("motivo", "Prensa", "prensa"), chip("motivo", "Colab", "colaboracion"));
+  }
+}
+</script>
+</body>
+</html>

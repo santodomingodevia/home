@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Santo — Sobre mí</title>
+<meta name="description" content="De la batería a los samplers, del escenario al aula, y de ahí a la inteligencia artificial. Bio completa en español e inglés." />
+<meta name="author" content="Santiago Domingo Devia" />
+<link rel="canonical" href="https://elsanto.com.ar/sobre-mi" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Santo — Santiago Domingo Devia" />
+<meta property="og:locale" content="es_AR" />
+<meta property="og:title" content="Santo — Sobre mí" />
+<meta property="og:description" content="De la batería a los samplers, del escenario al aula, y de ahí a la inteligencia artificial. Bio completa en español e inglés." />
+<meta property="og:url" content="https://elsanto.com.ar/sobre-mi" />
+<meta property="og:image" content="https://elsanto.com.ar/fotos-personales/foto-santo-2026.jpeg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Santo — Sobre mí" />
+<meta name="twitter:description" content="De la batería a los samplers, del escenario al aula, y de ahí a la inteligencia artificial. Bio completa en español e inglés." />
+<meta name="twitter:image" content="https://elsanto.com.ar/fotos-personales/foto-santo-2026.jpeg" />
+<meta name="theme-color" content="#0b0a09" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; background: #0b0a09; }
+  a { color: #e8e2d6; text-decoration: none; }
+  a:hover { color: #d94f2b; }
+  ::selection { background: #d94f2b; color: #0b0a09; }
+  img { max-width: 100%; }
+  @media (max-width: 880px) {
+    div, section, form, footer, a { grid-template-columns: 1fr !important; }
+    a, div, figure { grid-column: auto !important; order: 0 !important; }
+    header { padding-left: 20px !important; padding-right: 20px !important; flex-wrap: wrap !important; gap: 12px !important; row-gap: 10px !important; }
+    header nav { flex-wrap: wrap !important; gap: 12px !important; row-gap: 6px !important; font-size: 11px !important; }
+    header { position: static !important; }
+    section, footer { padding-left: 20px !important; padding-right: 20px !important; }
+    form { justify-self: start !important; width: 100% !important; max-width: none !important; }
+    button, input, textarea, select { min-height: 44px !important; }
+    p, h1, h2, h3 { max-width: none !important; }
+  }
+  @media (max-width: 560px) {
+    section { padding-top: 40px !important; padding-bottom: 40px !important; }
+  }
+</style>
+</helmet>
+<div style="background:#0b0a09;color:#e8e2d6;font-family:Archivo,sans-serif;min-height:100vh;overflow-x:hidden">
+
+  <header style="position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:rgba(11,10,9,0.82);backdrop-filter:blur(14px);borderBottom:1px solid rgba(232,226,214,0.1)">
+    <a href="/" style="font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;color:#e8e2d6">Santo</a>
+    <nav style="display:flex;gap:22px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">
+      <a href="/sobre-mi" style="color:#d94f2b">Sobre mí</a>
+      <a href="/workshops" style="color:#e8e2d6">Masterclasses</a>
+      <a href="/historia" style="color:#e8e2d6">Historia</a>
+      <a href="/herramientas" style="color:#e8e2d6">Herramientas</a>
+      <a href="/prensa" style="color:#e8e2d6">Prensa</a>
+      <a href="/contacto" style="color:#e8e2d6">Contacto</a>
+    </nav>
+    <div style="display:flex;gap:10px;font-family:'DM Mono',monospace;font-size:12px">
+      <span>ES</span><span style="color:rgba(232,226,214,0.35)">/</span><a href="Sobre-mi.dc.html#en" style="color:rgba(232,226,214,0.45)">EN</a>
+    </div>
+  </header>
+
+  <section style="padding:80px 40px 56px;borderBottom:1px solid rgba(232,226,214,0.1)">
+    <p style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(232,226,214,0.45);margin:0 0 26px">Sobre mí</p>
+    <h1 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(46px,7vw,104px);line-height:0.96;letter-spacing:-0.025em;margin:0 0 26px;max-width:1100px;text-wrap:balance">Ingeniero, productor y <em style="font-style:italic;color:#d94f2b">Ableton Certified Trainer</em></h1>
+    <p style="font-size:20px;line-height:1.55;color:rgba(232,226,214,0.75);max-width:720px;margin:0;text-wrap:pretty">De la batería a los samplers, del escenario al aula, y de ahí a la inteligencia artificial.</p>
+  </section>
+  <section style="padding:64px 40px;borderBottom:1px solid rgba(232,226,214,0.1);display:grid;grid-template-columns:1fr 320px;gap:70px;align-items:start">
+    <div>
+      <div style="display:flex;gap:10px;margin-bottom:34px"><button type="button" onClick="{{ setEs }}" style="background:{{ bgEs }};color:{{ fgEs }};border:1px solid rgba(232,226,214,0.28);padding:11px 20px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer">Español</button><button type="button" onClick="{{ setEn }}" style="background:{{ bgEn }};color:{{ fgEn }};border:1px solid rgba(232,226,214,0.28);padding:11px 20px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer">English</button></div>
+      <sc-if value="{{ showEs }}" hint-placeholder-val="{{ true }}">
+        <div style="max-width:760px"><p style="font-size:17px;line-height:1.65;color:rgba(232,226,214,0.74);margin:0;text-wrap:pretty;margin-bottom:18px">Santiago Domingo Devia es un profesional y artista que desarrolla su trayectoria en la intersección entre la tecnología, la música y la innovación. Su formación comenzó como Técnico Electromecánico y continuó con el título de Ingeniero Industrial por la Universidad Tecnológica Nacional. En la música, comenzó como baterista para luego descubrir los sintetizadores y samplers y trabajar como DJ.</p><p style="font-size:17px;line-height:1.65;color:rgba(232,226,214,0.74);margin:0;text-wrap:pretty;margin-bottom:18px">Apasionado por las artes y la tecnología, construyó una trayectoria que combina el conocimiento técnico con la producción artística y la formación. Desde 2017 es Ableton Certified Trainer, reconocimiento que avala su experiencia y especialización en el uso de Ableton Live y en el campo de la producción musical.</p><p style="font-size:17px;line-height:1.65;color:rgba(232,226,214,0.74);margin:0;text-wrap:pretty;margin-bottom:18px">En 2014 co-fundó Argenlive, la comunidad de usuarios de Ableton Live más grande de Latinoamérica. A lo largo de más de diez años, este grupo impulsó numerosos encuentros, workshops y eventos, presenciales y virtuales, fortaleciendo el intercambio y la formación dentro de la escena de la producción musical en Argentina.</p><p style="font-size:17px;line-height:1.65;color:rgba(232,226,214,0.74);margin:0;text-wrap:pretty;margin-bottom:18px">Actualmente se desempeña como Productor Musical y Líder de Comunidades en Arjaus. Paralelamente desarrolla una línea de investigación enfocada en Inteligencia Artificial y Machine Learning aplicados al sonido y la creación musical.</p><p style="font-size:17px;line-height:1.65;color:rgba(232,226,214,0.74);margin:0;text-wrap:pretty;margin-bottom:18px">En 2023 su proyecto «IA para Artistas — Nuevas Fronteras Creativas» fue seleccionado por el Fondo Metropolitano de Buenos Aires. Se presentó en instituciones como Artlab, Arjaus y EMBA, y formó parte de eventos de relevancia internacional como MUTEK, BAD y LaBitConf.</p><p style="font-size:17px;line-height:1.65;color:rgba(232,226,214,0.74);margin:0;text-wrap:pretty;margin-bottom:18px">Su trabajo se centra en explorar nuevas formas de creación a partir del encuentro entre arte y tecnología, buscando construir un puente entre las prácticas artísticas tradicionales y las herramientas emergentes.</p></div>
+      </sc-if>
+      <sc-if value="{{ showEn }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:760px"><p style="font-size:17px;line-height:1.65;color:rgba(232,226,214,0.74);margin:0;text-wrap:pretty;margin-bottom:18px">Santiago Domingo Devia is a professional and artist working at the intersection of technology, music and innovation. He trained first as an Electromechanical Technician and went on to earn an Industrial Engineering degree from Universidad Tecnológica Nacional. In music he started as a drummer, then discovered synthesizers and samplers and worked as a DJ.</p><p style="font-size:17px;line-height:1.65;color:rgba(232,226,214,0.74);margin:0;text-wrap:pretty;margin-bottom:18px">Driven by both the arts and technology, he has built a career that combines technical knowledge with artistic production and teaching. He has been an Ableton Certified Trainer since 2017, a recognition of his expertise in Ableton Live and in music production.</p><p style="font-size:17px;line-height:1.65;color:rgba(232,226,214,0.74);margin:0;text-wrap:pretty;margin-bottom:18px">In 2014 he co-founded Argenlive, the largest Ableton Live user community in Latin America. Over more than ten years it has driven meetups, workshops and events — both in person and online — strengthening exchange and education within Argentina\u2019s music production scene.</p><p style="font-size:17px;line-height:1.65;color:rgba(232,226,214,0.74);margin:0;text-wrap:pretty;margin-bottom:18px">He currently works as a Music Producer and as Community Lead at Arjaus, while developing a research practice focused on Artificial Intelligence and Machine Learning applied to sound and music creation.</p><p style="font-size:17px;line-height:1.65;color:rgba(232,226,214,0.74);margin:0;text-wrap:pretty;margin-bottom:18px">In 2023 his project “AI for Artists — New Creative Frontiers” was selected by the Buenos Aires Metropolitan Fund. It was presented at institutions such as Artlab, Arjaus and EMBA, and featured at international events including MUTEK, BAD and LaBitConf.</p><p style="font-size:17px;line-height:1.65;color:rgba(232,226,214,0.74);margin:0;text-wrap:pretty;margin-bottom:18px">His work explores new forms of creation born from the meeting of art and technology, building a bridge between traditional artistic practice and emerging tools.</p></div>
+      </sc-if>
+      <a href="https://drive.google.com/file/d/1tpRh27EYXJUu7Ti7Y07xWrItvb23Fbp3/view?usp=drive_link" target="_blank" rel="noopener" style="display:inline-block;margin-top:26px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#d94f2b;borderBottom:1px solid rgba(217,79,43,0.35);paddingBottom:5px" style-hover="color:#e8703f">Descargar EPK (PDF) →</a>
+    </div>
+    <div style="border:1px solid rgba(232,226,214,0.16)">
+      <div style="padding:17px 19px;borderBottom:1px solid rgba(232,226,214,0.16)">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.5);margin:0 0 6px">Certificación</p>
+        <p style="font-size:15px;font-weight:600;margin:0"><a href="https://www.ableton.com/es/certified-training/santiago-domingo-devia/" style="color:#d94f2b;borderBottom:1px solid rgba(217,79,43,0.4)">Ableton Certified Trainer</a></p>
+      </div>
+      <div style="padding:17px 19px;borderBottom:1px solid rgba(232,226,214,0.16)">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.5);margin:0 0 6px">Formación</p>
+        <p style="font-size:15px;font-weight:600;margin:0">Ingeniero Industrial, UTN</p>
+      </div>
+      <div style="padding:17px 19px;borderBottom:1px solid rgba(232,226,214,0.16)">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.5);margin:0 0 6px">Base</p>
+        <p style="font-size:15px;font-weight:600;margin:0">Buenos Aires, Argentina</p>
+      </div>
+      <div style="padding:17px 19px;borderBottom:1px solid rgba(232,226,214,0.16)">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.5);margin:0 0 6px">Comunidad</p>
+        <p style="font-size:15px;font-weight:600;margin:0">Argenlive, desde 2014</p>
+      </div>
+      <div style="padding:17px 19px;">
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.5);margin:0 0 6px">Investigación</p>
+        <p style="font-size:15px;font-weight:600;margin:0">IA y Machine Learning aplicados al sonido</p>
+      </div>
+    </div>
+  </section>
+  <section style="padding:64px 40px 80px;borderBottom:1px solid rgba(232,226,214,0.1)">
+    <p style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(232,226,214,0.45);margin:0 0 34px">En imágenes</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px">
+      <figure style="margin:0">
+        <div style="height:260px;overflow:hidden"><img src="charlas-masterclasses/charla-arjaus-2016.jpg" alt="Charla en Arjaus, 2016" style="width:100%;height:100%;object-fit:cover" /></div>
+        <figcaption style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.5);paddingTop:9px">2016</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <div style="height:260px;overflow:hidden"><img src="fotos-personales/foto-perfil-2018.jpg" alt="Perfil, 2018" style="width:100%;height:100%;object-fit:cover" /></div>
+        <figcaption style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.5);paddingTop:9px">2018</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <div style="height:260px;overflow:hidden"><img src="fotos-personales/foto-perfil-2019.jpg" alt="Perfil, 2019" style="width:100%;height:100%;object-fit:cover" /></div>
+        <figcaption style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.5);paddingTop:9px">2019</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <div style="height:260px;overflow:hidden"><img src="fotos-personales/foto-santo-2026.jpeg" alt="Retrato, 2026" style="width:100%;height:100%;object-fit:cover" /></div>
+        <figcaption style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.5);paddingTop:9px">2026</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section style="padding:64px 40px 90px">
+    <p style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(232,226,214,0.45);margin:0 0 34px">Hitos</p>
+    <div style="display:flex;flex-direction:column;borderTop:1px solid rgba(232,226,214,0.14)">
+      <div style="display:grid;grid-template-columns:120px 1fr;gap:36px;padding:26px 0;borderBottom:1px solid rgba(232,226,214,0.14)">
+        <span style="font-family:'DM Mono',monospace;font-size:13px;letter-spacing:0.08em;color:#d94f2b">2014</span>
+        <div>
+          <h3 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;margin:0 0 8px">Fundación de Argenlive</h3>
+          <p style="font-size:17px;line-height:1.65;color:rgba(232,226,214,0.74);margin:0;text-wrap:pretty;max-width:720px">Una comunidad de usuarios de Ableton que hoy es una de las más grandes de Latinoamérica.</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:120px 1fr;gap:36px;padding:26px 0;borderBottom:1px solid rgba(232,226,214,0.14)">
+        <span style="font-family:'DM Mono',monospace;font-size:13px;letter-spacing:0.08em;color:#d94f2b">2017</span>
+        <div>
+          <h3 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;margin:0 0 8px">Ableton Certified Trainer</h3>
+          <p style="font-size:17px;line-height:1.65;color:rgba(232,226,214,0.74);margin:0;text-wrap:pretty;max-width:720px">Certificación oficial de Ableton que avala la especialización en Live y en producción musical.</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:120px 1fr;gap:36px;padding:26px 0;borderBottom:1px solid rgba(232,226,214,0.14)">
+        <span style="font-family:'DM Mono',monospace;font-size:13px;letter-spacing:0.08em;color:#d94f2b">2019</span>
+        <div>
+          <h3 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;margin:0 0 8px">Masterclasses y workshops</h3>
+          <p style="font-size:17px;line-height:1.65;color:rgba(232,226,214,0.74);margin:0;text-wrap:pretty;max-width:720px">Formación en PDME, InSound, Arturia User Group y encuentros propios de Argenlive.</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:120px 1fr;gap:36px;padding:26px 0;borderBottom:1px solid rgba(232,226,214,0.14)">
+        <span style="font-family:'DM Mono',monospace;font-size:13px;letter-spacing:0.08em;color:#d94f2b">2023</span>
+        <div>
+          <h3 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;margin:0 0 8px">IA para Artistas</h3>
+          <p style="font-size:17px;line-height:1.65;color:rgba(232,226,214,0.74);margin:0;text-wrap:pretty;max-width:720px">Proyecto seleccionado por el Fondo Metropolitano de Buenos Aires. Presentado en Artlab, Arjaus, EMBA, MUTEK, BAD y LaBitConf.</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:120px 1fr;gap:36px;padding:26px 0;borderBottom:1px solid rgba(232,226,214,0.14)">
+        <span style="font-family:'DM Mono',monospace;font-size:13px;letter-spacing:0.08em;color:#d94f2b">Hoy</span>
+        <div>
+          <h3 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;margin:0 0 8px">Arjaus e investigación</h3>
+          <p style="font-size:17px;line-height:1.65;color:rgba(232,226,214,0.74);margin:0;text-wrap:pretty;max-width:720px">Líder de Comunidades en Arjaus, con una línea de investigación en IA y machine learning aplicados al sonido.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding:96px 40px 40px;borderTop:1px solid rgba(232,226,214,0.1)">
+    <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(40px,6.5vw,104px);line-height:0.94;letter-spacing:-0.025em;margin:0 0 44px;text-wrap:balance">¿Trabajamos <em style="font-style:italic;color:#d94f2b">juntos?</em></h2>
+    <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;align-items:start;margin-bottom:70px">
+      <a href="mailto:santodomingodevia@gmail.com" style="font-size:clamp(19px,2.1vw,28px);color:#d94f2b;borderBottom:1px solid rgba(217,79,43,0.35);paddingBottom:5px;justify-self:start">santodomingodevia@gmail.com</a>
+      <div style="display:flex;flex-direction:column;gap:13px">
+        <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.45);margin:0 0 4px">Redes</p>
+        <a href="https://www.instagram.com/santodomingodevia/" style="font-size:16px;color:rgba(232,226,214,0.8)">Instagram</a>
+        <a href="https://www.facebook.com/santodomingodevia/" style="font-size:16px;color:rgba(232,226,214,0.8)">Facebook</a>
+        <a href="https://www.facebook.com/groups/argenlive" style="font-size:16px;color:rgba(232,226,214,0.8)">Grupo Argenlive</a>
+        <a href="https://soundcloud.com/the-catcher-techno" style="font-size:16px;color:rgba(232,226,214,0.8)">SoundCloud</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:13px">
+        <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.45);margin:0 0 4px">Secciones</p>
+        <a href="/sobre-mi" style="font-size:16px;color:rgba(232,226,214,0.8)">Sobre mí</a>
+        <a href="/workshops" style="font-size:16px;color:rgba(232,226,214,0.8)">Masterclasses</a>
+        <a href="/historia" style="font-size:16px;color:rgba(232,226,214,0.8)">Historia</a>
+        <a href="/herramientas" style="font-size:16px;color:rgba(232,226,214,0.8)">Herramientas</a>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;paddingTop:24px;borderTop:1px solid rgba(232,226,214,0.1);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(232,226,214,0.4)">
+      <span>elsanto.com.ar</span><span>Buenos Aires, Argentina</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { level: null, modalidad: null, motivo: null, lang: "es", sent: false };
+  componentDidMount() { if (typeof location !== "undefined" && location.hash === "#en") this.setState({ lang: "en" }); }
+  set(k, v) { this.setState({ [k]: v }); }
+  renderVals() {
+    const on = "#d94f2b", off = "transparent", onFg = "#0b0a09", offFg = "rgba(232,226,214,0.78)";
+    const chip = (a, k, v) => ({ ["bg" + k]: this.state[a] === v ? on : off, ["fg" + k]: this.state[a] === v ? onFg : offFg });
+    return Object.assign({
+      pickBeginner: () => this.set("level", "principiante"),
+      pickMid: () => this.set("level", "intermedio"),
+      pickAdv: () => this.set("level", "avanzado"),
+      pickOnline: () => this.set("modalidad", "online"),
+      pickPresencial: () => this.set("modalidad", "presencial"),
+      pickClases: () => this.set("motivo", "clases"),
+      pickCharla: () => this.set("motivo", "charla"),
+      pickPrensa: () => this.set("motivo", "prensa"),
+      pickColab: () => this.set("motivo", "colaboracion"),
+      setEs: () => this.set("lang", "es"),
+      setEn: () => this.set("lang", "en"),
+      showEs: this.state.lang === "es",
+      showEn: this.state.lang === "en",
+      bgEs: this.state.lang === "es" ? on : off,
+      fgEs: this.state.lang === "es" ? onFg : offFg,
+      bgEn: this.state.lang === "en" ? on : off,
+      fgEn: this.state.lang === "en" ? onFg : offFg,
+      submitLabel: this.state.sent ? "Listo, te escribo" : "Enviar",
+      libroLabel: this.state.sent ? "Listo, te aviso" : "Sumarme a la lista",
+      onSubmit: (e) => { e.preventDefault(); this.setState({ sent: true }); }
+    },
+      chip("level", "Beginner", "principiante"), chip("level", "Mid", "intermedio"), chip("level", "Adv", "avanzado"),
+      chip("modalidad", "Online", "online"), chip("modalidad", "Presencial", "presencial"),
+      chip("motivo", "Clases", "clases"), chip("motivo", "Charla", "charla"), chip("motivo", "Prensa", "prensa"), chip("motivo", "Colab", "colaboracion"));
+  }
+}
+</script>
+</body>
+</html>

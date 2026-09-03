@@ -1,346 +1,201 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SANTO</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Orbitron:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --black: #050505;
-      --deep: #0d0d0d;
-      --orange: #ff6a00;
-      --orange-dim: #c74e00;
-      --orange-glow: rgba(255, 106, 0, 0.18);
-      --orange-faint: rgba(255, 106, 0, 0.06);
-      --gold: #e8a060;
-      --white: #f5f0eb;
-      --grey: #2a2a2a;
-    }
-
-    html, body {
-      width: 100%; height: 100%;
-      overflow: hidden;
-      background: var(--black);
-      color: var(--white);
-    }
-
-    /* ── NOISE OVERLAY ── */
-    body::before {
-      content: '';
-      position: fixed; inset: 0; z-index: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-      opacity: 0.035;
-      pointer-events: none;
-    }
-
-    /* ── SCANLINES ── */
-    body::after {
-      content: '';
-      position: fixed; inset: 0; z-index: 1;
-      background: repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(0,0,0,0.08) 2px,
-        rgba(0,0,0,0.08) 4px
-      );
-      pointer-events: none;
-    }
-
-    /* ── MAIN LAYOUT ── */
-    .scene {
-      position: relative; z-index: 2;
-      width: 100vw; height: 100vh;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      gap: 0;
-    }
-
-    /* ── CORNER DECORATIONS ── */
-    .corner {
-      position: fixed;
-      width: 80px; height: 80px;
-      z-index: 10;
-    }
-    .corner::before, .corner::after {
-      content: '';
-      position: absolute;
-      background: var(--orange);
-    }
-    .corner::before { width: 100%; height: 1.5px; top: 0; left: 0; }
-    .corner::after  { width: 1.5px; height: 100%; top: 0; left: 0; }
-
-    .corner--tl { top: 28px; left: 28px; }
-    .corner--tr { top: 28px; right: 28px; transform: scaleX(-1); }
-    .corner--bl { bottom: 28px; left: 28px; transform: scaleY(-1); }
-    .corner--br { bottom: 28px; right: 28px; transform: scale(-1); }
-
-    /* ── TOP LINE ── */
-    .top-rule {
-      position: fixed; top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, transparent 0%, var(--orange) 40%, var(--orange-dim) 60%, transparent 100%);
-      animation: flicker 4s ease-in-out infinite;
-    }
-
-    /* ── LOGO SECTION ── */
-    .logo-wrap {
-      position: relative;
-      text-align: center;
-      animation: fadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    .logo-eyebrow {
-      font-family: 'Orbitron', sans-serif;
-      font-size: clamp(9px, 1.1vw, 12px);
-      font-weight: 400;
-      letter-spacing: 0.55em;
-      color: var(--orange);
-      text-transform: uppercase;
-      margin-bottom: 14px;
-      opacity: 0.85;
-    }
-
-    .logo-main {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(72px, 14vw, 180px);
-      font-weight: 900;
-      line-height: 0.88;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--white);
-      text-shadow:
-        0 0 80px var(--orange-glow),
-        0 0 160px var(--orange-faint);
-      position: relative;
-    }
-
-    /* Glitch effect on hover */
-    .logo-main:hover {
-      animation: glitch 0.4s steps(2) forwards;
-    }
-
-    @keyframes glitch {
-      0%   { text-shadow: 2px 0 var(--orange), -2px 0 #00ffff; }
-      25%  { text-shadow: -2px 0 var(--orange), 2px 0 #00ffff; clip-path: inset(30% 0 40% 0); }
-      50%  { text-shadow: 2px 0 var(--orange), -2px 0 #00ffff; clip-path: inset(60% 0 10% 0); }
-      75%  { text-shadow: -2px 0 var(--orange), 2px 0 #00ffff; clip-path: none; }
-      100% { text-shadow: 0 0 80px var(--orange-glow), 0 0 160px var(--orange-faint); }
-    }
-
-    /* ── DIVIDER ── */
-    .divider {
-      display: flex; align-items: center; gap: 18px;
-      margin: 22px 0 20px;
-      animation: fadeUp 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
-    }
-    .divider-line {
-      width: clamp(60px, 10vw, 140px);
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--orange));
-    }
-    .divider-line:last-child {
-      background: linear-gradient(90deg, var(--orange), transparent);
-    }
-    .divider-diamond {
-      width: 8px; height: 8px;
-      background: var(--orange);
-      transform: rotate(45deg);
-      box-shadow: 0 0 12px var(--orange);
-    }
-    .divider-dot {
-      width: 3px; height: 3px;
-      background: var(--orange-dim);
-      transform: rotate(45deg);
-    }
-
-    /* ── STATUS TAG ── */
-    .status-block {
-      text-align: center;
-      animation: fadeUp 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
-    }
-
-    .status-tag {
-      display: inline-flex; align-items: center; gap: 10px;
-      border: 1px solid var(--orange-dim);
-      padding: 7px 22px 7px 16px;
-      background: var(--orange-faint);
-      position: relative;
-      overflow: hidden;
-    }
-    .status-tag::before {
-      content: '';
-      position: absolute; left: 0; top: 0; bottom: 0;
-      width: 3px;
-      background: var(--orange);
-    }
-
-    .status-pulse {
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: var(--orange);
-      box-shadow: 0 0 8px var(--orange);
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    .status-text {
-      font-family: 'Orbitron', sans-serif;
-      font-size: clamp(9px, 1vw, 11px);
-      font-weight: 700;
-      letter-spacing: 0.4em;
-      text-transform: uppercase;
-      color: var(--orange);
-    }
-
-    /* ── SUBTITLE ── */
-    .subtitle {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(13px, 1.6vw, 18px);
-      font-weight: 300;
-      font-style: italic;
-      letter-spacing: 0.12em;
-      color: rgba(245, 240, 235, 0.45);
-      margin-top: 28px;
-      animation: fadeUp 2s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
-    }
-
-    /* ── BOTTOM DATA ROW ── */
-    .data-row {
-      position: fixed; bottom: 36px;
-      left: 0; right: 0;
-      display: flex; justify-content: space-between; align-items: flex-end;
-      padding: 0 52px;
-      animation: fadeIn 2.4s ease 0.8s both;
-    }
-
-    .data-item {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 9px;
-      font-weight: 400;
-      letter-spacing: 0.3em;
-      color: rgba(255, 106, 0, 0.35);
-      text-transform: uppercase;
-      line-height: 1.8;
-    }
-    .data-item span {
-      display: block;
-      color: rgba(255, 106, 0, 0.6);
-    }
-
-    /* ── PROGRESS BAR ── */
-    .progress-wrap {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      height: 2px;
-      background: rgba(255,106,0,0.1);
-    }
-    .progress-bar {
-      height: 100%;
-      background: linear-gradient(90deg, var(--orange-dim), var(--orange));
-      animation: load 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-      box-shadow: 0 0 8px var(--orange);
-    }
-
-    /* ── FLOATING GRID LINES ── */
-    .grid-bg {
-      position: fixed; inset: 0; z-index: 1;
-      background-image:
-        linear-gradient(rgba(255,106,0,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,106,0,0.025) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    /* ── CENTER GLOW ── */
-    .center-glow {
-      position: fixed;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 600px; height: 300px;
-      background: radial-gradient(ellipse, rgba(255,106,0,0.07) 0%, transparent 70%);
-      z-index: 1;
-      pointer-events: none;
-      animation: breathe 5s ease-in-out infinite;
-    }
-
-    /* ── KEYFRAMES ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: 0.4; transform: scale(0.7); }
-    }
-    @keyframes load {
-      0%   { width: 0%; opacity: 1; }
-      80%  { width: 100%; opacity: 1; }
-      100% { width: 100%; opacity: 0; }
-    }
-    @keyframes flicker {
-      0%, 97%, 100% { opacity: 1; }
-      98%            { opacity: 0.5; }
-      99%            { opacity: 1; }
-    }
-    @keyframes breathe {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-      50%       { transform: translate(-50%, -50%) scale(1.15); opacity: 0.7; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
 </head>
 <body>
+<x-dc>
+<helmet>
+<title>Santo — Música, tecnología e inteligencia artificial</title>
+<meta name="description" content="Santiago Domingo Devia: Ingeniero Industrial, Productor Musical y Ableton Certified Trainer. Formación, investigación y creación en la intersección entre música, tecnología e IA." />
+<meta name="author" content="Santiago Domingo Devia" />
+<link rel="canonical" href="https://elsanto.com.ar/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Santo — Santiago Domingo Devia" />
+<meta property="og:locale" content="es_AR" />
+<meta property="og:title" content="Santo — Música, tecnología e inteligencia artificial" />
+<meta property="og:description" content="Santiago Domingo Devia: Ingeniero Industrial, Productor Musical y Ableton Certified Trainer. Formación, investigación y creación en la intersección entre música, tecnología e IA." />
+<meta property="og:url" content="https://elsanto.com.ar/" />
+<meta property="og:image" content="https://elsanto.com.ar/live-sets/live-set-en-vivo-2022.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Santo — Música, tecnología e inteligencia artificial" />
+<meta name="twitter:description" content="Santiago Domingo Devia: Ingeniero Industrial, Productor Musical y Ableton Certified Trainer. Formación, investigación y creación en la intersección entre música, tecnología e IA." />
+<meta name="twitter:image" content="https://elsanto.com.ar/live-sets/live-set-en-vivo-2022.jpg" />
+<meta name="theme-color" content="#0b0a09" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; background: #0b0a09; }
+  a { color: #e8e2d6; text-decoration: none; }
+  a:hover { color: #d94f2b; }
+  ::selection { background: #d94f2b; color: #0b0a09; }
+  img { max-width: 100%; }
+  @media (max-width: 880px) {
+    div, section, form, footer, a { grid-template-columns: 1fr !important; }
+    a, div, figure { grid-column: auto !important; order: 0 !important; }
+    header { padding-left: 20px !important; padding-right: 20px !important; flex-wrap: wrap !important; gap: 12px !important; position: static !important; }
+    header nav { flex-wrap: wrap !important; gap: 12px !important; row-gap: 6px !important; font-size: 11px !important; }
+    section, footer { padding-left: 20px !important; padding-right: 20px !important; }
+    form { justify-self: start !important; width: 100% !important; max-width: none !important; }
+    button, input, textarea, select { min-height: 44px !important; }
+    p, h1, h2, h3 { max-width: none !important; }
+  }
+  @media (max-width: 560px) {
+    section { padding-top: 40px !important; padding-bottom: 40px !important; }
+  }
+</style>
+</helmet>
+<div style="background:#0b0a09;color:#e8e2d6;font-family:Archivo,sans-serif;min-height:100vh;overflow-x:hidden">
 
-  <div class="top-rule"></div>
-  <div class="grid-bg"></div>
-  <div class="center-glow"></div>
-
-  <div class="corner corner--tl"></div>
-  <div class="corner corner--tr"></div>
-  <div class="corner corner--bl"></div>
-  <div class="corner corner--br"></div>
-
-  <main class="scene">
-
-    <div class="logo-wrap">
-      <p class="logo-eyebrow">— Sitio Oficial —</p>
-      <h1 class="logo-main">Santo</h1>
+  <header style="position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:rgba(11,10,9,0.82);backdrop-filter:blur(14px);borderBottom:1px solid rgba(232,226,214,0.1)">
+    <a href="/" style="font-family:'Instrument Serif',serif;font-size:26px;color:#e8e2d6">Santo</a>
+    <nav style="display:flex;gap:26px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">
+      <a href="/sobre-mi" style="color:#e8e2d6">Sobre mí</a>
+      <a href="/workshops" style="color:#e8e2d6">Masterclasses</a>
+      <a href="/historia" style="color:#e8e2d6">Historia</a>
+      <a href="/herramientas" style="color:#e8e2d6">Herramientas</a>
+      <a href="/prensa" style="color:#e8e2d6">Prensa</a>
+      <a href="/contacto" style="color:#e8e2d6">Contacto</a>
+    </nav>
+    <div style="display:flex;gap:10px;font-family:'DM Mono',monospace;font-size:12px">
+      <span>ES</span>
+      <span style="color:rgba(232,226,214,0.35)">/</span>
+      <a href="Sobre-mi.dc.html#en" style="color:rgba(232,226,214,0.45)">EN</a>
     </div>
+  </header>
 
-    <div class="divider">
-      <div class="divider-line"></div>
-      <div class="divider-dot"></div>
-      <div class="divider-diamond"></div>
-      <div class="divider-dot"></div>
-      <div class="divider-line"></div>
+  <section style="position:relative;height:88vh;min-height:620px;display:flex;align-items:flex-end;overflow:hidden">
+    <img src="live-sets/live-set-en-vivo-2022.jpg" alt="Santo en un live set, 2022" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 45%" />
+    <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(11,10,9,0.96) 4%, rgba(11,10,9,0.55) 42%, rgba(11,10,9,0.25) 100%)"></div>
+    <div style="position:relative;padding:0 40px 64px;max-width:1100px">
+      <p style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#d94f2b;margin:0 0 22px">Productor musical · Ableton Certified Trainer · Buenos Aires</p>
+      <h1 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(52px,8vw,124px);line-height:0.94;letter-spacing:-0.02em;margin:0 0 26px;text-wrap:balance">Música, tecnología<br />e <em style="font-style:italic;color:#d94f2b">inteligencia artificial</em></h1>
+      <p style="font-size:19px;line-height:1.55;max-width:600px;color:rgba(232,226,214,0.78);margin:0;text-wrap:pretty">Santiago Domingo Devia es Ingeniero Industrial, Productor Musical y Ableton Certified Trainer. Explora la intersección entre música, tecnología e IA a través de proyectos de formación, investigación y creación artística.</p>
     </div>
+  </section>
 
-    <div class="status-block">
-      <div class="status-tag">
-        <div class="status-pulse"></div>
-        <span class="status-text">En Construcción</span>
+  <section id="sobre" style="padding:96px 40px;borderBottom:1px solid rgba(232,226,214,0.1);display:grid;grid-template-columns:280px 1fr;gap:70px;align-items:start">
+    <div>
+      <p style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(232,226,214,0.45);margin:0 0 22px">Sobre mí</p>
+      <div style="border:1px solid rgba(232,226,214,0.16)">
+        <div style="padding:16px 18px;borderBottom:1px solid rgba(232,226,214,0.16)">
+          <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.5);margin:0 0 6px">Certificación</p>
+          <p style="font-size:15px;font-weight:600;margin:0">Ableton Certified Trainer</p>
+        </div>
+        <div style="padding:16px 18px;borderBottom:1px solid rgba(232,226,214,0.16)">
+          <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.5);margin:0 0 6px">Formación</p>
+          <p style="font-size:15px;font-weight:600;margin:0">Ingeniero Industrial, UTN</p>
+        </div>
+        <div style="padding:16px 18px">
+          <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.5);margin:0 0 6px">Comunidad</p>
+          <p style="font-size:15px;font-weight:600;margin:0">Argenlive, desde 2014</p>
+        </div>
       </div>
     </div>
-
-    <p class="subtitle">Algo extraordinario está por llegar</p>
-
-  </main>
-
-  <div class="data-row">
-    <div class="data-item" style="text-align:center; width:100%">
-      Estado<span>Fase&nbsp;I&nbsp;/&nbsp;Desarrollo</span>
+    <div>
+      <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,3.6vw,54px);line-height:1.06;letter-spacing:-0.02em;margin:0 0 28px;max-width:900px;text-wrap:balance">De la batería a los samplers, del escenario al aula, y de ahí a la inteligencia artificial.</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px">
+        <p style="font-size:17px;line-height:1.65;margin:0;color:rgba(232,226,214,0.74);text-wrap:pretty">Empecé como baterista, descubrí los sintetizadores y los samplers y trabajé como DJ. En 2014 fundé Argenlive, hoy una de las comunidades de usuarios de Ableton más grandes de Latinoamérica: más de diez años de encuentros, workshops y eventos.</p>
+        <p style="font-size:17px;line-height:1.65;margin:0;color:rgba(232,226,214,0.74);text-wrap:pretty">Mi trabajo apunta a explorar nuevas formas de creación a partir del encuentro entre arte y tecnología, buscando construir un puente entre las prácticas artísticas tradicionales y las nuevas herramientas emergentes.</p>
+      </div>
+      <a href="/sobre-mi" style="display:inline-block;margin-top:32px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#d94f2b;borderBottom:1px solid rgba(217,79,43,0.4);paddingBottom:4px">Leer la historia completa</a>
     </div>
-  </div>
+  </section>
 
-  <div class="progress-wrap">
-    <div class="progress-bar"></div>
-  </div>
+  <section id="secciones" style="padding:90px 40px 100px;borderBottom:1px solid rgba(232,226,214,0.1)">
+    <p style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(232,226,214,0.45);margin:0 0 40px">Recorrer el sitio</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:34px 28px;align-items:start">
+      <a href="/workshops" style="grid-column:span 2;display:block" style-hover="color:#d94f2b">
+        <div style="height:420px;overflow:hidden;margin-bottom:20px"><img src="charlas-masterclasses/charla-argenlive-tecnopolis-2022.jpg" alt="Charla en Argenlive Tecnópolis, 2022" style="width:100%;height:100%;object-fit:cover" /></div>
+        <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;color:rgba(232,226,214,0.5);margin:0 0 8px">01</p>
+        <h3 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,3.4vw,48px);line-height:1.04;letter-spacing:-0.015em;margin:0 0 12px">Workshops y clases</h3>
+        <p style="font-size:17px;line-height:1.6;color:rgba(232,226,214,0.68);margin:0;max-width:560px;text-wrap:pretty">Workshops y clases privadas a medida. Online o presencial en Buenos Aires.</p>
+      </a>
+      <a href="/historia" style="grid-column:span 2;display:block" style-hover="color:#d94f2b">
+        <div style="height:300px;overflow:hidden;margin-bottom:20px"><img src="live-sets/live-set-con-amante-2019.jpg" alt="Live set, 2019" style="width:100%;height:100%;object-fit:cover" /></div>
+        <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;color:rgba(232,226,214,0.5);margin:0 0 8px">02</p>
+        <h3 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,3.4vw,48px);line-height:1.04;letter-spacing:-0.015em;margin:0 0 12px">Historia en fotos</h3>
+        <p style="font-size:17px;line-height:1.6;color:rgba(232,226,214,0.68);margin:0;max-width:560px;text-wrap:pretty">CTX, Anita Pallenberg, Quilombo Electropical, Santo Domingo, S4NTO y The Catcher: veinte años en seis proyectos.</p>
+      </a>
+      <a href="/herramientas" style="display:block" style-hover="color:#d94f2b">
+        <div style="height:200px;overflow:hidden;margin-bottom:16px"><img src="extensiones-ableton/Estrategias-oblicuas.jpg" alt="Extensión Estrategias Oblicuas para Ableton Live" style="width:100%;height:100%;object-fit:cover" /></div>
+        <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;color:rgba(232,226,214,0.5);margin:0 0 7px">03</p>
+        <h3 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;line-height:1.1;margin:0 0 9px">Herramientas</h3>
+        <p style="font-size:15px;line-height:1.55;color:rgba(232,226,214,0.62);margin:0;text-wrap:pretty">Extensiones para Ableton Live y aplicaciones web. Gratuitas y de libre uso.</p>
+      </a>
+      <a href="/prensa" style="display:block" style-hover="color:#d94f2b">
+        <div style="height:200px;overflow:hidden;margin-bottom:16px"><img src="prensa/nota-dj-mag.png" alt="Nota en DJ Mag LA" style="width:100%;height:100%;object-fit:cover" /></div>
+        <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;color:rgba(232,226,214,0.5);margin:0 0 7px">04</p>
+        <h3 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;line-height:1.1;margin:0 0 9px">Prensa y press kit</h3>
+        <p style="font-size:15px;line-height:1.55;color:rgba(232,226,214,0.62);margin:0;text-wrap:pretty">Notas en DJ Mag LA y Electronic Groove, bio en español e inglés, fotos en alta, logos y EPK listos para descargar.</p>
+      </a>
+      <a href="/sobre-mi" style="display:block" style-hover="color:#d94f2b">
+        <div style="height:200px;overflow:hidden;margin-bottom:16px"><img src="charlas-masterclasses/masterclass-insound-2019.jpg" alt="Masterclass en InSound, 2019" style="width:100%;height:100%;object-fit:cover" /></div>
+        <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;color:rgba(232,226,214,0.5);margin:0 0 7px">05</p>
+        <h3 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;line-height:1.1;margin:0 0 9px">IA para Artistas</h3>
+        <p style="font-size:15px;line-height:1.55;color:rgba(232,226,214,0.62);margin:0;text-wrap:pretty">Proyecto seleccionado por el Fondo Metropolitano en 2023. Presentado en Artlab, Arjaus, EMBA, MUTEK y BAD.</p>
+      </a>
+      <a href="/contacto" style="display:block" style-hover="color:#d94f2b">
+        <div style="height:200px;overflow:hidden;margin-bottom:16px"><img src="fotos-personales/foto-santo-2026.jpeg" alt="Retrato de Santo, 2026" style="width:100%;height:100%;object-fit:cover" /></div>
+        <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;color:rgba(232,226,214,0.5);margin:0 0 7px">06</p>
+        <h3 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;line-height:1.1;margin:0 0 9px">Contacto</h3>
+        <p style="font-size:15px;line-height:1.55;color:rgba(232,226,214,0.62);margin:0;text-wrap:pretty">Clases privadas, charlas, colaboraciones o consultas de prensa. Online y presencial en Buenos Aires.</p>
+      </a>
+    </div>
+  </section>
 
+
+  <footer id="contacto" style="padding:96px 40px 40px">
+    <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(44px,7.5vw,120px);line-height:0.94;letter-spacing:-0.025em;margin:0 0 44px;text-wrap:balance">¿Trabajamos <em style="font-style:italic;color:#d94f2b">juntos?</em></h2>
+    <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;align-items:start;margin-bottom:70px">
+      <a href="mailto:santodomingodevia@gmail.com" style="font-size:clamp(19px,2.1vw,28px);color:#d94f2b;borderBottom:1px solid rgba(217,79,43,0.35);paddingBottom:5px;justify-self:start">santodomingodevia@gmail.com</a>
+      <div style="display:flex;flex-direction:column;gap:13px">
+        <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.45);margin:0 0 4px">Redes</p>
+        <a href="https://www.instagram.com/santodomingodevia/" style="font-size:16px;color:rgba(232,226,214,0.8)">Instagram</a>
+        <a href="https://www.facebook.com/santodomingodevia/" style="font-size:16px;color:rgba(232,226,214,0.8)">Facebook</a>
+        <a href="https://www.facebook.com/groups/argenlive" style="font-size:16px;color:rgba(232,226,214,0.8)">Grupo Argenlive</a>
+        <a href="https://soundcloud.com/the-catcher-techno" style="font-size:16px;color:rgba(232,226,214,0.8)">SoundCloud</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:13px">
+        <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.45);margin:0 0 4px">Secciones</p>
+        <a href="/sobre-mi" style="font-size:16px;color:rgba(232,226,214,0.8)">Sobre mí</a>
+        <a href="/workshops" style="font-size:16px;color:rgba(232,226,214,0.8)">Masterclasses</a>
+        <a href="/historia" style="font-size:16px;color:rgba(232,226,214,0.8)">Historia</a>
+        <a href="/herramientas" style="font-size:16px;color:rgba(232,226,214,0.8)">Herramientas</a>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;paddingTop:24px;borderTop:1px solid rgba(232,226,214,0.1);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(232,226,214,0.4)">
+      <span>elsanto.com.ar</span>
+      <span>Buenos Aires, Argentina</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { level: null, sent: false };
+  pick(level) { this.setState({ level }); }
+  renderVals() {
+    const on = "#0b0a09", off = "transparent", onFg = "#f1ece2", offFg = "rgba(20,18,14,0.8)";
+    const l = this.state.level;
+    return {
+      pickBeginner: () => this.pick("principiante"),
+      pickMid: () => this.pick("intermedio"),
+      pickAdv: () => this.pick("avanzado"),
+      bgBeginner: l === "principiante" ? on : off,
+      fgBeginner: l === "principiante" ? onFg : offFg,
+      bgMid: l === "intermedio" ? on : off,
+      fgMid: l === "intermedio" ? onFg : offFg,
+      bgAdv: l === "avanzado" ? on : off,
+      fgAdv: l === "avanzado" ? onFg : offFg,
+      submitLabel: this.state.sent ? "Listo, te aviso" : "Sumarme a la lista",
+      onSubmit: (e) => { e.preventDefault(); this.setState({ sent: true }); }
+    };
+  }
+}
+</script>
 </body>
 </html>

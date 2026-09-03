@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Santo — Herramientas</title>
+<meta name="description" content="Extensiones para Ableton Live y aplicaciones web gratuitas: Sequencer, Tuner, Drum Now y Cover Now." />
+<meta name="author" content="Santiago Domingo Devia" />
+<link rel="canonical" href="https://elsanto.com.ar/herramientas" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Santo — Santiago Domingo Devia" />
+<meta property="og:locale" content="es_AR" />
+<meta property="og:title" content="Santo — Herramientas" />
+<meta property="og:description" content="Extensiones para Ableton Live y aplicaciones web gratuitas: Sequencer, Tuner, Drum Now y Cover Now." />
+<meta property="og:url" content="https://elsanto.com.ar/herramientas" />
+<meta property="og:image" content="https://elsanto.com.ar/extensiones-ableton/sequencer.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Santo — Herramientas" />
+<meta name="twitter:description" content="Extensiones para Ableton Live y aplicaciones web gratuitas: Sequencer, Tuner, Drum Now y Cover Now." />
+<meta name="twitter:image" content="https://elsanto.com.ar/extensiones-ableton/sequencer.png" />
+<meta name="theme-color" content="#0b0a09" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; background: #0b0a09; }
+  a { color: #e8e2d6; text-decoration: none; }
+  a:hover { color: #d94f2b; }
+  ::selection { background: #d94f2b; color: #0b0a09; }
+  img { max-width: 100%; }
+  @media (max-width: 880px) {
+    div, section, form, footer, a { grid-template-columns: 1fr !important; }
+    a, div, figure { grid-column: auto !important; order: 0 !important; }
+    header { padding-left: 20px !important; padding-right: 20px !important; flex-wrap: wrap !important; gap: 12px !important; row-gap: 10px !important; }
+    header nav { flex-wrap: wrap !important; gap: 12px !important; row-gap: 6px !important; font-size: 11px !important; }
+    header { position: static !important; }
+    section, footer { padding-left: 20px !important; padding-right: 20px !important; }
+    form { justify-self: start !important; width: 100% !important; max-width: none !important; }
+    button, input, textarea, select { min-height: 44px !important; }
+    p, h1, h2, h3 { max-width: none !important; }
+  }
+  @media (max-width: 560px) {
+    section { padding-top: 40px !important; padding-bottom: 40px !important; }
+  }
+</style>
+<script src="./image-slot.js"></script>
+</helmet>
+<div style="background:#0b0a09;color:#e8e2d6;font-family:Archivo,sans-serif;min-height:100vh;overflow-x:hidden">
+
+  <header style="position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:rgba(11,10,9,0.82);backdrop-filter:blur(14px);borderBottom:1px solid rgba(232,226,214,0.1)">
+    <a href="/" style="font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;color:#e8e2d6">Santo</a>
+    <nav style="display:flex;gap:22px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">
+      <a href="/sobre-mi" style="color:#e8e2d6">Sobre mí</a>
+      <a href="/workshops" style="color:#e8e2d6">Masterclasses</a>
+      <a href="/historia" style="color:#e8e2d6">Historia</a>
+      <a href="/herramientas" style="color:#d94f2b">Herramientas</a>
+      <a href="/prensa" style="color:#e8e2d6">Prensa</a>
+      <a href="/contacto" style="color:#e8e2d6">Contacto</a>
+    </nav>
+    <div style="display:flex;gap:10px;font-family:'DM Mono',monospace;font-size:12px">
+      <span>ES</span><span style="color:rgba(232,226,214,0.35)">/</span><a href="Sobre-mi.dc.html#en" style="color:rgba(232,226,214,0.45)">EN</a>
+    </div>
+  </header>
+
+  <section style="padding:70px 40px 40px;borderBottom:1px solid rgba(232,226,214,0.1)">
+    <p style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(232,226,214,0.45);margin:0 0 26px">Herramientas</p>
+    <h1 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(46px,7vw,104px);line-height:0.96;letter-spacing:-0.025em;margin:0 0 26px;max-width:1100px;text-wrap:balance">Apps y devices para producción musical</h1>
+    <p style="font-size:20px;line-height:1.55;color:rgba(232,226,214,0.75);max-width:720px;margin:0;text-wrap:pretty">Extensiones para Ableton Live y Aplicaciones Web. Gratuitas y de libre de uso.</p>
+  </section>
+  <section style="padding:48px 40px;borderBottom:1px solid rgba(232,226,214,0.1)">
+    <p style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(232,226,214,0.45);margin:0 0 22px">Extensiones para Ableton Live</p>
+    <div style="display:flex;flex-direction:column;borderTop:1px solid rgba(232,226,214,0.14)">
+      <div style="display:grid;grid-template-columns:1.7fr 1fr;gap:48px;align-items:center;padding:32px 0;borderBottom:1px solid rgba(232,226,214,0.14)">
+        <figure style="margin:0">
+          <div style="aspect-ratio:16/10;overflow:hidden;border:1px solid rgba(232,226,214,0.12)"><img src="extensiones-ableton/Estrategias-oblicuas.jpg" alt="Estrategias Oblicuas, corriendo dentro de Live" style="width:100%;height:100%;object-fit:cover" /></div>
+          <figcaption style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.5);paddingTop:10px;margin:0">Estrategias Oblicuas, corriendo dentro de Live</figcaption>
+        </figure>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:12px">
+            <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;color:rgba(232,226,214,0.45)">01</span>
+            <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#d94f2b">Free</span>
+          </div>
+          <h3 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,3.6vw,52px);line-height:1.02;margin:0 0 14px">Estrategias Oblicuas</h3>
+          <p style="font-size:17px;line-height:1.65;color:rgba(232,226,214,0.72);margin:0;text-wrap:pretty">Una extensión de las Estrategias Oblicuas de Brian Eno, dentro de Live: una tirada de cartas para cuando te trabás.</p>
+          <a href="https://drive.google.com/file/d/1AvfQ8iH6PFBnuCaQztmf2-xxGws_KsFS/view?usp=sharing" style="display:inline-block;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#d94f2b;borderBottom:1px solid rgba(217,79,43,0.4);paddingBottom:4px;margin:22px 0 0">Descargar el device →</a>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.7fr 1fr;gap:48px;align-items:center;padding:32px 0;borderBottom:1px solid rgba(232,226,214,0.14)">
+        <figure style="margin:0">
+          <div style="aspect-ratio:16/10;overflow:hidden;border:1px solid rgba(232,226,214,0.12)"><img src="extensiones-ableton/sequencer-extension-ableton.jpg" alt="Sequencer, corriendo dentro de Live" style="width:100%;height:100%;object-fit:cover" /></div>
+          <figcaption style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.5);paddingTop:10px;margin:0">Sequencer, corriendo dentro de Live</figcaption>
+        </figure>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:12px">
+            <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;color:rgba(232,226,214,0.45)">02</span>
+            <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#d94f2b">Free</span>
+          </div>
+          <h3 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,3.6vw,52px);line-height:1.02;margin:0 0 14px">Sequencer</h3>
+          <p style="font-size:17px;line-height:1.65;color:rgba(232,226,214,0.72);margin:0;text-wrap:pretty">Secuenciador de prueba, pensado para experimentar con patrones dentro de Live.</p>
+          <a href="https://drive.google.com/file/d/1d4jXEjidhZM0kdzSnfWj0L7KndrJrkkn/view?usp=drive_link" style="display:inline-block;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#d94f2b;borderBottom:1px solid rgba(217,79,43,0.4);paddingBottom:4px;margin:22px 0 0">Descargar el device →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="padding:48px 40px 80px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px">
+      <p style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(232,226,214,0.45);margin:0">Apps online</p>
+      <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.4)">Gratis · en el navegador</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(232,226,214,0.14);border:1px solid rgba(232,226,214,0.14)">
+      <a href="https://sequencer.elsanto.com.ar/" style="background:#0b0a09;padding:34px;display:flex;flex-direction:column;gap:14px;min-height:230px" style-hover="background:#141210">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px">
+          <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;color:rgba(232,226,214,0.45)">01</span>
+          <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#d94f2b">Gratis</span>
+        </div>
+        <div style="aspect-ratio:16/10;overflow:hidden;background:#141210;border:1px solid rgba(232,226,214,0.1)"><img src="extensiones-ableton/sequencer.png" alt="Captura de Sequencer" style="width:100%;height:100%;object-fit:contain" /></div>
+        <h3 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,3.4vw,48px);line-height:1.02;margin:0">Sequencer</h3>
+        <p style="font-size:17px;line-height:1.6;color:rgba(232,226,214,0.7);margin:0;flex:1;text-wrap:pretty">Secuenciador online, gratuito y sin instalar nada.</p>
+        <span style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.06em;color:#d94f2b">sequencer.elsanto.com.ar →</span>
+      </a>
+      <a href="https://tuner.elsanto.com.ar/" style="background:#0b0a09;padding:34px;display:flex;flex-direction:column;gap:14px;min-height:230px" style-hover="background:#141210">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px">
+          <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;color:rgba(232,226,214,0.45)">02</span>
+          <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#d94f2b">Gratis</span>
+        </div>
+        <div style="aspect-ratio:16/10;overflow:hidden;background:#141210;border:1px solid rgba(232,226,214,0.1)"><img src="extensiones-ableton/tuner.png" alt="Captura de Tuner" style="width:100%;height:100%;object-fit:contain" /></div>
+        <h3 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,3.4vw,48px);line-height:1.02;margin:0">Tuner</h3>
+        <p style="font-size:17px;line-height:1.6;color:rgba(232,226,214,0.7);margin:0;flex:1;text-wrap:pretty">Afinador online para instrumentos y sintetizadores.</p>
+        <span style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.06em;color:#d94f2b">tuner.elsanto.com.ar →</span>
+      </a>
+      <a href="https://drumnow.elsanto.com.ar/" style="background:#0b0a09;padding:34px;display:flex;flex-direction:column;gap:14px;min-height:230px" style-hover="background:#141210">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px">
+          <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;color:rgba(232,226,214,0.45)">03</span>
+          <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#d94f2b">Gratis</span>
+        </div>
+        <div style="aspect-ratio:16/10;overflow:hidden;background:#141210;border:1px solid rgba(232,226,214,0.1)"><img src="extensiones-ableton/drumnow.png" alt="Captura de Drum Now" style="width:100%;height:100%;object-fit:contain" /></div>
+        <h3 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,3.4vw,48px);line-height:1.02;margin:0">Drum Now</h3>
+        <p style="font-size:17px;line-height:1.6;color:rgba(232,226,214,0.7);margin:0;flex:1;text-wrap:pretty">Secuenciador multipatrones para armar ritmos rápido.</p>
+        <span style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.06em;color:#d94f2b">drumnow.elsanto.com.ar →</span>
+      </a>
+      <a href="https://covers.elsanto.com.ar/" style="background:#0b0a09;padding:34px;display:flex;flex-direction:column;gap:14px;min-height:230px" style-hover="background:#141210">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px">
+          <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;color:rgba(232,226,214,0.45)">04</span>
+          <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#d94f2b">Gratis</span>
+        </div>
+        <div style="aspect-ratio:16/10;overflow:hidden;background:#141210;border:1px solid rgba(232,226,214,0.1)"><img src="extensiones-ableton/generador-tapas.png" alt="Captura de Cover Now" style="width:100%;height:100%;object-fit:contain" /></div>
+        <h3 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(34px,3.4vw,48px);line-height:1.02;margin:0">Cover Now</h3>
+        <p style="font-size:17px;line-height:1.6;color:rgba(232,226,214,0.7);margin:0;flex:1;text-wrap:pretty">Generador de portadas para tus tracks.</p>
+        <span style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.06em;color:#d94f2b">covers.elsanto.com.ar →</span>
+      </a>
+    </div>
+  </section>
+
+  <footer style="padding:96px 40px 40px;borderTop:1px solid rgba(232,226,214,0.1)">
+    <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(40px,6.5vw,104px);line-height:0.94;letter-spacing:-0.025em;margin:0 0 44px;text-wrap:balance">¿Trabajamos <em style="font-style:italic;color:#d94f2b">juntos?</em></h2>
+    <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;align-items:start;margin-bottom:70px">
+      <a href="mailto:santodomingodevia@gmail.com" style="font-size:clamp(19px,2.1vw,28px);color:#d94f2b;borderBottom:1px solid rgba(217,79,43,0.35);paddingBottom:5px;justify-self:start">santodomingodevia@gmail.com</a>
+      <div style="display:flex;flex-direction:column;gap:13px">
+        <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.45);margin:0 0 4px">Redes</p>
+        <a href="https://www.instagram.com/santodomingodevia/" style="font-size:16px;color:rgba(232,226,214,0.8)">Instagram</a>
+        <a href="https://www.facebook.com/santodomingodevia/" style="font-size:16px;color:rgba(232,226,214,0.8)">Facebook</a>
+        <a href="https://www.facebook.com/groups/argenlive" style="font-size:16px;color:rgba(232,226,214,0.8)">Grupo Argenlive</a>
+        <a href="https://soundcloud.com/the-catcher-techno" style="font-size:16px;color:rgba(232,226,214,0.8)">SoundCloud</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:13px">
+        <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,226,214,0.45);margin:0 0 4px">Secciones</p>
+        <a href="/sobre-mi" style="font-size:16px;color:rgba(232,226,214,0.8)">Sobre mí</a>
+        <a href="/workshops" style="font-size:16px;color:rgba(232,226,214,0.8)">Masterclasses</a>
+        <a href="/historia" style="font-size:16px;color:rgba(232,226,214,0.8)">Historia</a>
+        <a href="/herramientas" style="font-size:16px;color:rgba(232,226,214,0.8)">Herramientas</a>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;paddingTop:24px;borderTop:1px solid rgba(232,226,214,0.1);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(232,226,214,0.4)">
+      <span>elsanto.com.ar</span><span>Buenos Aires, Argentina</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { level: null, modalidad: null, motivo: null, lang: "es", sent: false };
+  componentDidMount() { if (typeof location !== "undefined" && location.hash === "#en") this.setState({ lang: "en" }); }
+  set(k, v) { this.setState({ [k]: v }); }
+  renderVals() {
+    const on = "#d94f2b", off = "transparent", onFg = "#0b0a09", offFg = "rgba(232,226,214,0.78)";
+    const chip = (a, k, v) => ({ ["bg" + k]: this.state[a] === v ? on : off, ["fg" + k]: this.state[a] === v ? onFg : offFg });
+    return Object.assign({
+      pickBeginner: () => this.set("level", "principiante"),
+      pickMid: () => this.set("level", "intermedio"),
+      pickAdv: () => this.set("level", "avanzado"),
+      pickOnline: () => this.set("modalidad", "online"),
+      pickPresencial: () => this.set("modalidad", "presencial"),
+      pickClases: () => this.set("motivo", "clases"),
+      pickCharla: () => this.set("motivo", "charla"),
+      pickPrensa: () => this.set("motivo", "prensa"),
+      pickColab: () => this.set("motivo", "colaboracion"),
+      setEs: () => this.set("lang", "es"),
+      setEn: () => this.set("lang", "en"),
+      showEs: this.state.lang === "es",
+      showEn: this.state.lang === "en",
+      bgEs: this.state.lang === "es" ? on : off,
+      fgEs: this.state.lang === "es" ? onFg : offFg,
+      bgEn: this.state.lang === "en" ? on : off,
+      fgEn: this.state.lang === "en" ? onFg : offFg,
+      submitLabel: this.state.sent ? "Listo, te escribo" : "Enviar",
+      libroLabel: this.state.sent ? "Listo, te aviso" : "Sumarme a la lista",
+      onSubmit: (e) => { e.preventDefault(); this.setState({ sent: true }); }
+    },
+      chip("level", "Beginner", "principiante"), chip("level", "Mid", "intermedio"), chip("level", "Adv", "avanzado"),
+      chip("modalidad", "Online", "online"), chip("modalidad", "Presencial", "presencial"),
+      chip("motivo", "Clases", "clases"), chip("motivo", "Charla", "charla"), chip("motivo", "Prensa", "prensa"), chip("motivo", "Colab", "colaboracion"));
+  }
+}
+</script>
+</body>
+</html>
